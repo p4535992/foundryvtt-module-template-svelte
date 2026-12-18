@@ -5,8 +5,6 @@ import { pathToFileURL } from "node:url";
 import { PROJECT_ROOT, readManifest } from "./config.ts";
 import { parseReleaseTag } from "./verify-package.ts";
 
-export const LANGUAGE_NAMESPACE = "__MODULE_ID__";
-
 function requireIdentity(condition: unknown, message: string): asserts condition {
   if (!condition) throw new Error(message);
 }
@@ -56,36 +54,4 @@ export async function validateProjectIdentity({ projectRoot = PROJECT_ROOT } = {
     "src/scripts/constants.ts MODULE_PATH must derive from MODULE_ID.",
   );
   return { manifest, packageJson, constants };
-}
-
-/**
- * Render a translation source with the installed module ID as its namespace.
- *
- * @param bytes - Contents of a source language JSON file.
- * @param options - Module ID for the output and an optional filename for diagnostics.
- * @returns The serialized translation file.
- */
-export function renderLanguageSource(
-  bytes: Buffer,
-  { moduleId, filename = "Language source" }: { moduleId?: string; filename?: string },
-) {
-  requireIdentity(
-    typeof moduleId === "string" && /^[a-z][a-z0-9-]*$/u.test(moduleId),
-    "A valid module ID is required to render translations.",
-  );
-  const translations = JSON.parse(bytes.toString("utf8"));
-  requireIdentity(
-    translations &&
-      typeof translations === "object" &&
-      !Array.isArray(translations) &&
-      Object.keys(translations).length === 1 &&
-      Object.hasOwn(translations, LANGUAGE_NAMESPACE),
-    `${filename} must contain only the ${LANGUAGE_NAMESPACE} root namespace.`,
-  );
-  const contents = translations[LANGUAGE_NAMESPACE];
-  requireIdentity(
-    contents && typeof contents === "object" && !Array.isArray(contents),
-    `${filename} ${LANGUAGE_NAMESPACE} must be an object.`,
-  );
-  return Buffer.from(`${JSON.stringify({ [moduleId]: contents }, null, 2)}\n`);
 }

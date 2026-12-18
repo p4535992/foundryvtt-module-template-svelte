@@ -34,7 +34,7 @@ Define the values the component needs in a view interface. Extend `SvelteApplica
 
 Use local state for transient interaction. Put shared values in a store under `src/scripts/stores/`. If a store subscribes to Foundry hooks, return a cleanup function from the store's start callback, as in `debug.ts`. Close the application through Foundry so the frame and component share the same lifetime.
 
-Add labels under `__MODULE_ID__` in `src/lang/en.json`. Use `game.i18n.localize(translationKey(key))` in a component. Vite includes the module ID in scoped CSS hashes. Put shared styles under `.#{$module-id}` in `src/styles/module.scss`. Both follow [module renames](development.md#rename-a-template-copy).
+Add labels under the current manifest ID in `src/lang/en.json`. Use `game.i18n.localize(translationKey(key))` in a component. Vite includes the module ID in scoped CSS hashes. Put shared styles under `.#{$module-id}` in `src/styles/module.scss`. When changing the ID, update each [translation root](configuration.md#module-identity) manually.
 
 ## Connect an optional module
 

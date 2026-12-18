@@ -18,7 +18,7 @@
     },
     {
       "path": "build/build.ts",
-      "gitBlobSha": "418bf5e5ec9fbc53a7893abd37d908bab65e045c"
+      "gitBlobSha": "c615089b532985dd622d72c0039cad65e6299881"
     },
     {
       "path": "build/check-dist.ts",
@@ -26,7 +26,7 @@
     },
     {
       "path": "build/check-source.ts",
-      "gitBlobSha": "5b8dd839349b21c55ab6e3629d2161ec16b85b83"
+      "gitBlobSha": "1e0f449ce0dc6bf74923a177a1dd783371275303"
     },
     {
       "path": "build/clean.ts",
@@ -46,7 +46,7 @@
     },
     {
       "path": "build/identity.ts",
-      "gitBlobSha": "7d8ce0aca762989bb084560361d95ea84e0bcfab"
+      "gitBlobSha": "32d95c989f7d2a6a01cab794d8c12b0be372d59c"
     },
     {
       "path": "build/link.ts",
@@ -65,12 +65,8 @@
       "gitBlobSha": "f9001f55ef2fc939d399b33f2b34e8daaefdeaca"
     },
     {
-      "path": "build/rename.ts",
-      "gitBlobSha": "d024b93deef5931835b00bec6dea5d32d2f12ef6"
-    },
-    {
       "path": "build/verify-package.ts",
-      "gitBlobSha": "52bb78cecb0f2eee66a93cefa99017149e7b54a6"
+      "gitBlobSha": "e1cc5f9e07a999f521517d1226ff770e4ab85f17"
     },
     {
       "path": "foundryconfig.example.json",
@@ -82,11 +78,15 @@
     },
     {
       "path": "package.json",
-      "gitBlobSha": "d61ad7325cc55bd5a96de0ecf49a10e0992a07c7"
+      "gitBlobSha": "5c7e45d1f78fd503a3756c1c6360639b72cd3300"
     },
     {
       "path": "src/foundry.d.ts",
       "gitBlobSha": "e0f45fb42cf1247d535326a3845397c69c10711b"
+    },
+    {
+      "path": "src/lang/en.json",
+      "gitBlobSha": "a8295d241a1fbc9e18eea677bfff559704957104"
     },
     {
       "path": "src/module.json",
@@ -222,7 +222,7 @@
     },
     {
       "path": "wiki/development.md",
-      "gitBlobSha": "86d54e447be48a5f8f1c37d4d5eb21075796772b"
+      "gitBlobSha": "ff18aeb5173dd9d2e9aae683669fe20cabc4cb65"
     },
     {
       "path": "wiki/socketlib-migration.md",
@@ -230,7 +230,7 @@
     },
     {
       "path": "wiki/svelte.md",
-      "gitBlobSha": "b8278c48f0d292068a0b3e1c39b2c28f9c2653b5"
+      "gitBlobSha": "b31b529f11b36544fd4413d5fd2beb30be1a57f4"
     }
   ],
   "actionPins": [
@@ -284,8 +284,8 @@
       ]
     },
     {
-      "localPaths": ["build/identity.ts", "build/rename.ts"],
-      "decision": "Original validation of the three authored identity files, structural language-root transformation, and targeted renaming with generated lockfile metadata."
+      "localPaths": ["build/identity.ts", "build/verify-package.ts", "src/lang/en.json"],
+      "decision": "Check manifest, package and constants together. Require each translation file to use the manifest ID as its sole root key and copy it without substitutions."
     },
     {
       "localPaths": ["src/scripts/socket/socketlib-proxy.ts", "wiki/socketlib-migration.md"],

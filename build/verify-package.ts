@@ -34,6 +34,36 @@ export function validateModuleId(id: unknown) {
 }
 
 /**
+ * Read a translation file and require the current manifest ID as its only root key.
+ * @param source - UTF-8 JSON text.
+ * @param moduleId - Expected manifest ID.
+ * @param filename - Path for diagnostics.
+ */
+export function parseLanguageFile(source: string, moduleId: unknown, filename: string): Record<string, unknown> {
+  const id = validateModuleId(moduleId);
+  let data: Record<string, unknown>;
+  try {
+    data = JSON.parse(source);
+  } catch (error) {
+    throw new Error("Invalid language JSON: " + filename, { cause: error });
+  }
+  if (
+    !data ||
+    typeof data !== "object" ||
+    Array.isArray(data) ||
+    Object.keys(data).length !== 1 ||
+    !Object.hasOwn(data, id)
+  ) {
+    throw new Error(`${filename} must contain only the "${id}" root key from module.json.`);
+  }
+  const translations = data[id];
+  if (!translations || typeof translations !== "object" || Array.isArray(translations)) {
+    throw new Error(`${filename} must contain an object under "${id}".`);
+  }
+  return data;
+}
+
+/**
  * Parse a semantic release version without a `v` prefix.
  *
  * @param tag - Tag supplied by the release process.
@@ -307,14 +337,14 @@ export function verifyModuleFiles(
   }
   if (manifest.languages != null && !Array.isArray(manifest.languages))
     throw new Error("Manifest languages must be an array.");
+  const languageFiles = new Set([...files.keys()].filter((name) => name.startsWith("lang/") && name.endsWith(".json")));
   for (const language of manifest.languages ?? []) {
     if (!language.lang || !language.name) throw new Error("Each language requires lang, name, and path.");
     requireFile(language.path);
-    try {
-      JSON.parse(files.get(normalizeManifestPath(language.path))!.toString("utf8"));
-    } catch (error) {
-      throw new Error("Invalid language JSON: " + language.path, { cause: error });
-    }
+    languageFiles.add(normalizeManifestPath(language.path));
+  }
+  for (const name of languageFiles) {
+    parseLanguageFile(files.get(name)!.toString("utf8"), manifest.id, name);
   }
   if (manifest.packs != null && !Array.isArray(manifest.packs)) throw new Error("Manifest packs must be an array.");
   for (const pack of manifest.packs ?? []) {

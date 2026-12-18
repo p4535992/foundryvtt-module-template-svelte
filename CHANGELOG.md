@@ -2,6 +2,14 @@
 
 ## [Unreleased]
 
+### Changed
+
+- Translation JSON files now use the current manifest ID as their only root key. The build validates and copies them unchanged.
+
+### Removed
+
+- Removed the module renaming command. Set the module identity directly in the manifest, package, constants and language files.
+
 ## [14.1.1] - 2026-12-18
 
 ### Added

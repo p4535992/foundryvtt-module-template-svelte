@@ -4,7 +4,9 @@ import { watch } from "node:fs";
 import path from "node:path";
 import { parseArgs } from "node:util";
 import { PROJECT_ROOT, errorMessage, getModuleDirectory, isMain, readManifest, reportError } from "./config.ts";
-import { renderLanguageSource, validateProjectIdentity } from "./identity.ts";
+import { parseLanguageFile } from "./verify-package.ts";
+import { validateProjectIdentity } from "./identity.ts";
+import { checkSource } from "./check-source.ts";
 import { cleanModuleDirectory, prepareModuleDirectory } from "./clean.ts";
 
 export const STATIC_DIRECTORIES = ["lang", "templates", "assets"];
@@ -52,10 +54,10 @@ async function copyTree(
 }
 
 /**
- * Read a static file for distribution, applying the module namespace to translation JSON.
+ * Validate translation roots and return the original static file bytes.
  *
  * @param file - Path to the source file.
- * @param options - Source directory and module ID used to recognize and render translations.
+ * @param options - Source directory and module ID used to check translations.
  * @returns The bytes to write or serve.
  */
 export async function readStaticResource(
@@ -64,9 +66,10 @@ export async function readStaticResource(
 ) {
   const bytes = await fs.readFile(file);
   const relative = path.relative(sourceRoot, file).split(path.sep).join("/");
-  return relative.startsWith("lang/") && relative.endsWith(".json")
-    ? renderLanguageSource(bytes, { moduleId, filename: relative })
-    : bytes;
+  if (relative.startsWith("lang/") && relative.endsWith(".json")) {
+    parseLanguageFile(bytes.toString("utf8"), moduleId, relative);
+  }
+  return bytes;
 }
 
 /**
@@ -288,7 +291,7 @@ export async function runBuild({
   watchMode = false,
 } = {}) {
   if (!BUILD_MODES.has(mode)) throw new Error(`Unsupported build mode: ${mode}`);
-  await validateProjectIdentity({ projectRoot });
+  await checkSource({ projectRoot });
   // Import dependencies before cleaning a working build so a missing install is harmless.
   const [{ build }, { createModuleConfig }] = await Promise.all([import("vite"), import("../vite.config.ts")]);
   await cleanModuleDirectory({ projectRoot, outRoot, preservePacks: true });
