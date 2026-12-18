@@ -1,0 +1,16 @@
+{
+  "entryPoints": ["src", "build", "vite.config.ts"],
+  "entryPointStrategy": "expand",
+  "tsconfig": "tsconfig.typedoc.json",
+  "out": ".generated/reference",
+  "name": "Module developer reference",
+  "readme": "wiki/api/api.md",
+  "githubPages": false,
+  "treatWarningsAsErrors": true,
+  "disableSources": true,
+  "validation": {
+    "notDocumented": true
+  },
+  "requiredToBeDocumented": ["Class", "Function", "Method", "Accessor"],
+  "excludeExternals": true
+}

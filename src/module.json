@@ -1,0 +1,44 @@
+{
+  "id": "foundryvtt-module-template-svelte",
+  "title": "Foundry VTT Module Template Svelte",
+  "description": "A reusable Svelte, TypeScript and Vite foundation for Foundry Virtual Tabletop modules.",
+  "version": "14.1.1",
+  "compatibility": {
+    "minimum": "14",
+    "verified": "14",
+    "maximum": "14"
+  },
+  "authors": [
+    {
+      "name": "p4535992",
+      "url": "https://github.com/p4535992"
+    }
+  ],
+  "esmodules": ["module.js"],
+  "scripts": [],
+  "styles": ["styles/module.css"],
+  "languages": [
+    {
+      "lang": "en",
+      "name": "English",
+      "path": "lang/en.json"
+    }
+  ],
+  "packs": [],
+  "packFolders": [],
+  "persistentStorage": false,
+  "relationships": {
+    "systems": [],
+    "requires": []
+  },
+  "socket": true,
+  "library": false,
+  "url": "https://github.com/p4535992/foundryvtt-module-template-svelte",
+  "manifest": "https://github.com/p4535992/foundryvtt-module-template-svelte/releases/latest/download/module.json",
+  "download": "https://github.com/p4535992/foundryvtt-module-template-svelte/releases/download/14.1.1/module.zip",
+  "license": "https://github.com/p4535992/foundryvtt-module-template-svelte/blob/main/LICENSE",
+  "readme": "https://github.com/p4535992/foundryvtt-module-template-svelte/blob/main/README.md",
+  "bugs": "https://github.com/p4535992/foundryvtt-module-template-svelte/issues",
+  "changelog": "https://github.com/p4535992/foundryvtt-module-template-svelte/releases",
+  "media": []
+}
