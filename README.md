@@ -21,12 +21,6 @@ Follow wiki/development.md#readme-guidelines for all projects based on this temp
 
 Build a Foundry VTT 14 module with Svelte 5, TypeScript and Vite. Try the included settings window, use the public API from a macro, or connect an optional module. The Svelte runtime ships with the build. No game system or additional module is required.
 
-> **Working in JavaScript?** Use the [JavaScript template](https://github.com/p4535992/foundryvtt-module-template).
->
-> **Working in TypeScript?** Use the [TypeScript template](https://github.com/p4535992/foundryvtt-module-template-ts).
->
-> This repository is the **Svelte** version.
-
 [Create your module](wiki/development.md#create-your-module) · [Build a Svelte window](wiki/svelte.md) · [Browse the guides](wiki/README.md) · [Explore the API](wiki/api/api.md)
 
 ## Features

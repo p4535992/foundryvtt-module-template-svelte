@@ -5,6 +5,7 @@ import { PROJECT_ROOT, isMain } from "./config.ts";
 
 const UPSTREAM_REPOSITORY = "p4535992/foundryvtt-module-template-svelte";
 const ALLOWED_FILES = new Set([
+  ".github/workflows/check.yml",
   ".github/workflows/release.yml",
   "LICENSE",
   "README.md",
@@ -53,6 +54,7 @@ const ALLOWED_FILES = new Set([
   "tests/integrations.test.js",
   "wiki/svelte.md",
   "tests/types/consumer.ts",
+  "tests/workflows.test.js",
   "tsconfig.build.json",
   "tsconfig.declarations.json",
   "tsconfig.json",
